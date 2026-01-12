@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction Mismatches</title>
+    <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-light">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Prediction Mismatches</h3>
+        <div>
+          <a href="/mismatches/logout" class="btn btn-sm btn-outline-secondary">Logout</a>
+        </div>
+      </div>
+
+      {% if entries|length == 0 %}
+        <div class="alert alert-info">No mismatch log entries found.</div>
+      {% else %}
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Filename</th>
+              <th>Predicted (idx)</th>
+              <th>Dataset Label (idx)</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in entries %}
+              <tr>
+                <td>{{ e.timestamp if e.timestamp is defined else '-' }}</td>
+                <td>{{ e.filename if e.filename is defined else e.raw }}</td>
+                <td>{{ e.predicted_class }} ({{ e.predicted_class_index if e.predicted_class_index is defined else '-' }})</td>
+                <td>{{ e.dataset_label if e.dataset_label is defined else '-' }} ({{ e.dataset_label_index if e.dataset_label_index is defined else '-' }})</td>
+                <td>{{ e.confidence }}%</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+    </div>
+  </body>
+</html>

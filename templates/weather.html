@@ -1,0 +1,208 @@
+<style>
+  .upload-form {
+    background-color: white;
+    color: black;
+    /* border: none; */
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Marcellus', sans-serif;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .upload-button1 {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Marcellus', sans-serif;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .upload-button1:hover {
+    background-color: #45a049;
+  }
+  #weather-container {
+    background: #ffffff4d;
+    width: 800px;
+    height: min-content;
+    padding: 20px;
+    margin: 60px 0px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+  }
+
+  #temp-div p {
+    font-size: 60px;
+    margin-top: -30px;
+  }
+
+  #weather-info {
+    font-size: 20px;
+  }
+
+  #weather-icon {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 10px;
+    margin-bottom: 0;
+    display: none;
+  }
+
+  #hourly-forecast {
+    margin-top: 50px;
+    overflow-x: auto;
+    white-space: nowrap;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .hourly-item {
+    flex: 0 0 auto;
+    width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 10px;
+    color: black;
+  }
+
+  .hourly-item img {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 5px;
+  }
+
+  #hourly-heading {
+    color: #fff;
+    margin-top: 10px;
+  }
+</style>
+<div id="weather-container">
+  <h2>Weather Forecasting</h2>
+  <div class="d-flex justify-content-center align-items-center">
+    <div class="d-flex justify-content-center gap-2 align-items-center w-50">
+      <input
+        class="form-control w-100"
+        type="text"
+        id="city"
+        placeholder="Enter city"
+      />
+      <button class="btn btn-success" onclick="getWeather()">Search</button>
+    </div>
+  </div>
+
+  <img id="weather-icon" alt="Weather Icon" />
+
+  <div id="temp-div"></div>
+
+  <div id="weather-info"></div>
+
+  <div id="hourly-forecast"></div>
+</div>
+<script>
+  function getWeather() {
+    const apiKey = 'f8bf200baaf3b73b86f15f0fb6e5a09a';
+    const city = document.getElementById('city').value;
+
+    if (!city) {
+      alert('Please enter a city');
+      return;
+    }
+
+    const currentWeatherUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}`;
+    const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}`;
+
+    fetch(currentWeatherUrl)
+      .then((response) => response.json())
+      .then((data) => {
+        displayWeather(data);
+      })
+      .catch((error) => {
+        console.error('Error fetching current weather data:', error);
+        alert('Error fetching current weather data. Please try again.');
+      });
+
+    fetch(forecastUrl)
+      .then((response) => response.json())
+      .then((data) => {
+        displayHourlyForecast(data.list);
+      })
+      .catch((error) => {
+        console.error('Error fetching hourly forecast data:', error);
+        alert('Error fetching hourly forecast data. Please try again.');
+      });
+  }
+
+  function displayWeather(data) {
+    const tempDivInfo = document.getElementById('temp-div');
+    const weatherInfoDiv = document.getElementById('weather-info');
+    const weatherIcon = document.getElementById('weather-icon');
+    const hourlyForecastDiv = document.getElementById('hourly-forecast');
+
+    // Clear previous content
+    weatherInfoDiv.innerHTML = '';
+    hourlyForecastDiv.innerHTML = '';
+    tempDivInfo.innerHTML = '';
+
+    if (data.cod === '404') {
+      weatherInfoDiv.innerHTML = `<p>${data.message}</p>`;
+    } else {
+      const cityName = data.name;
+      const temperature = Math.round(data.main.temp - 273.15); // Convert to Celsius
+      const description = data.weather[0].description;
+      const iconCode = data.weather[0].icon;
+      const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@4x.png`;
+
+      const temperatureHTML = `
+            <p>${temperature}°C</p>
+        `;
+
+      const weatherHtml = `
+            <p>${cityName}</p>
+            <p>${description}</p>
+        `;
+
+      tempDivInfo.innerHTML = temperatureHTML;
+      weatherInfoDiv.innerHTML = weatherHtml;
+      weatherIcon.src = iconUrl;
+      weatherIcon.alt = description;
+
+      showImage();
+    }
+  }
+
+  function displayHourlyForecast(hourlyData) {
+    const hourlyForecastDiv = document.getElementById('hourly-forecast');
+
+    const next24Hours = hourlyData.slice(0, 8); // Display the next 24 hours (3-hour intervals)
+
+    next24Hours.forEach((item) => {
+      const dateTime = new Date(item.dt * 1000); // Convert timestamp to milliseconds
+      const hour = dateTime.getHours();
+      const temperature = Math.round(item.main.temp - 273.15); // Convert to Celsius
+      const iconCode = item.weather[0].icon;
+      const iconUrl = `https://openweathermap.org/img/wn/${iconCode}.png`;
+
+      const hourlyItemHtml = `
+            <div class="hourly-item">
+                <span>${hour}:00</span>
+                <img src="${iconUrl}" alt="Hourly Weather Icon">
+                <span>${temperature}°C</span>
+            </div>
+        `;
+
+      hourlyForecastDiv.innerHTML += hourlyItemHtml;
+    });
+  }
+
+  function showImage() {
+    const weatherIcon = document.getElementById('weather-icon');
+    weatherIcon.style.display = 'block'; // Make the image visible once it's loaded
+  }
+</script>

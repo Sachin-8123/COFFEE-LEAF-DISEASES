@@ -1,0 +1,56 @@
+<style>
+  .btn-cta {
+    text-transform: uppercase;
+    font-size: 14px;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    padding-left: 30px;
+    padding-right: 30px;
+    width: 90px;
+    background-color: rgb(74, 161, 103);
+    color: var(--contrast-color);
+    border-radius: 6px;
+  }
+</style>
+<header id="header" class="header d-flex align-items-center position-relative">
+  <div
+    class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between"
+  >
+    <a href="/" class="logo d-flex align-items-center">
+      <!-- Uncomment the line below if you also wish to use an image logo -->
+      <img
+        src="../static/assets/img/coffee.png"
+        alt="AgriCulture"
+        style="max-height: 70px"
+      />
+      <!-- <h1 class="sitename">AgriCulture</h1>  -->
+    </a>
+<nav id="navmenu" class="navmenu">
+  <ul>
+    <li><a href="/" class="active">Home</a></li>
+     <li><a href="/#services1">Detect Disease</a></li>
+        <li><a href="/#weatherforecasting">Forecast Weather </a></li>
+
+    <!-- Dropdown for Predictions -->
+    <li class="dropdown">
+      <a href="#">
+        <span>Coffee Predictions</span> 
+        <i class="bi bi-chevron-down toggle-dropdown"></i>
+      </a>
+      <ul>
+       
+        <li><a href="/fertilizer">Recommend Fertilizer</a></li>
+        <li><a href="/predict_yield">Predict Yield</a></li>
+        <li><a href="/variety">Predict Variety</a></li>
+      </ul>
+    </li>
+
+    <!-- Add other standalone links -->
+    <li><a href="/methodology">Methodology</a></li>
+    <li><a href="/logout" class="btn-cta">Logout</a></li>
+  </ul>
+  <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+</nav>
+
+  </div>
+</header>

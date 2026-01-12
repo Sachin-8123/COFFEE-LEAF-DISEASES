@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plant Disease Classifier</title>
+</head>
+<body>
+    <h2>Test Plant Leaf Disease Model</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label for="actual_class">Actual Class:</label>
+        <select name="actual_class" required>
+            <option value="miner">Miner</option>
+            <option value="nodisease">No Disease</option>
+            <option value="phoma">Phoma</option>
+            <option value="rust">Rust</option>
+        </select><br><br>
+
+        <input type="file" name="file" accept="image/*" required><br><br>
+        <button type="submit">Upload & Predict</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red;"><strong>Error:</strong> {{ error }}</p>
+    {% endif %}
+
+    {% if image_path %}
+        <h3>Prediction Result</h3>
+        <p><strong>Actual:</strong> {{ actual_class }}</p>
+        <p><strong>Predicted:</strong> {{ predicted_class }}</p>
+        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+        <img src="{{ url_for('static', filename='uploads/' + image_path.split('/')[-1]) }}" width="300">
+    {% endif %}
+</body>
+</html>

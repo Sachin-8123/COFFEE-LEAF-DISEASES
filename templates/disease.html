@@ -1,0 +1,186 @@
+<style>
+  #disease {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center; */
+    min-height: 60vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    padding-top: 0%;
+    /* background-color: #f7f7f7; */
+  }
+  .upload-button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Marcellus', sans-serif;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .upload-button:hover {
+    background-color: #45a049;
+  }
+  #output {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+  }
+  #image-preview {
+    margin-top: 20px;
+    max-width: 100%;
+    max-height: 300px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+  }
+</style>
+<div id="services1" class="p-3 mt-3 h-100"></div>
+<div class="container section-title" data-aos="fade-up">
+  <h2>PREDICTION</h2>
+  <p>Coffee Leaf Disease Prediction</p>
+</div>
+<section id="disease">
+  <form
+    action="/predict"
+    method="POST"
+    id="upload-form"
+    enctype="multipart/form-data"
+  >
+    <input
+      type="file"
+      id="file-input"
+      name="file"
+      accept="image/*"
+      style="display: none"
+      onchange="showImage1(event)"
+    />
+    <button
+      type="button"
+      class="upload-button"
+      onclick="document.getElementById('file-input').click();"
+    >
+      Upload Coffee Leaf Image
+    </button>
+    <button
+      type="submit"
+      class="upload-button predict-button"
+      style="background-color: #2c7f2c; margin-top: 10px; position: relative"
+    >
+      Predict
+      <span
+        class="spinner-border spinner-border-sm d-none"
+        role="status"
+        aria-hidden="true"
+        style="
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+        "
+      ></span>
+    </button>
+  </form>
+  <img
+    id="image-preview"
+    src="../static/assets/img/uploadimage.png"
+    alt="Uploaded Image"
+  />
+  <div id="prediction-result"></div>
+
+  <script>
+    // Function to show uploaded image
+    function showImage1(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const image = document.getElementById('image-preview');
+          image.src = e.target.result;
+          image.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('upload-form');
+
+      if (!form) {
+        console.error('Form not found');
+        return;
+      }
+
+      const button = form.querySelector('.predict-button');
+      const spinner = button?.querySelector('.spinner-border');
+
+      if (!button || !spinner) {
+        console.error('Button or spinner not found');
+        return;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Show spinner and disable the button
+        spinner.classList.remove('d-none');
+        button.setAttribute('disabled', 'true');
+
+        const formData = new FormData(form);
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', form.action, true);
+
+        xhr.onload = function () {
+          setTimeout(() => {
+            if (xhr.status === 200) {
+              const result = JSON.parse(xhr.responseText);
+              const predictionResult =
+                document.getElementById('prediction-result');
+
+              if (predictionResult) {
+                predictionResult.innerHTML = `
+                  <h2>Prediction Result</h2>
+                  <h5><strong>Predicted Class:</strong> ${result.predicted_class}</h5>
+                  <h5><strong>Confidence:</strong> ${result.confidence}</h5>
+                `;
+              }
+            } else {
+              // Parse error response
+              let errorMessage = 'Error in prediction. Please try again.';
+              try {
+                const errorResponse = JSON.parse(xhr.responseText);
+                if (errorResponse.error) {
+                  errorMessage = errorResponse.error;
+                }
+              } catch (e) {
+                // If parsing fails, use generic message
+              }
+              
+              // Display error in the prediction result area
+              const predictionResult = document.getElementById('prediction-result');
+              if (predictionResult) {
+                predictionResult.innerHTML = `
+                  <div style="color: red; padding: 15px; border: 1px solid red; border-radius: 5px; margin: 10px 0;">
+                    <h3>Error:</h3>
+                    <p>${errorMessage}</p>
+                    <p>Please check your image and try again.</p>
+                  </div>
+                `;
+              } else {
+                alert(errorMessage);
+              }
+            }
+
+            // Hide spinner and enable the button
+            spinner.classList.add('d-none');
+            button.removeAttribute('disabled');
+          }, 2000); // Simulating a delay of 2 seconds
+        };
+
+        xhr.send(formData);
+      });
+    });
+  </script>
+</section>

@@ -1,0 +1,234 @@
+/* Custom styles for the Fertilizer Recommendation section */
+.fertilizer-recommendation {
+  padding: 80px 0;
+  background-color: #f8f9fa; /* Light background for the section */
+}
+
+.fertilizer-recommendation .info {
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+}
+
+.fertilizer-recommendation .info h3 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.fertilizer-recommendation .info p {
+  color: #666;
+}
+
+.fertilizer-recommendation .php-email-form {
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+}
+
+.fertilizer-recommendation .php-email-form label {
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.fertilizer-recommendation .php-email-form input[type="text"],
+.fertilizer-recommendation .php-email-form input[type="email"],
+.fertilizer-recommendation .php-email-form input[type="number"],
+.fertilizer-recommendation .php-email-form select,
+.fertilizer-recommendation .php-email-form textarea {
+  border-radius: 4px;
+  box-shadow: none;
+  font-size: 14px;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  width: 100%;
+}
+
+.fertilizer-recommendation .php-email-form input[type="text"]:focus,
+.fertilizer-recommendation .php-email-form input[type="email"]:focus,
+.fertilizer-recommendation .php-email-form input[type="number"]:focus,
+.fertilizer-recommendation .php-email-form select:focus,
+.fertilizer-recommendation .php-email-form textarea:focus {
+  border-color: #74b83a; /* Your primary color for focus */
+  box-shadow: 0 0 0 0.2rem rgba(116, 184, 58, 0.25); /* Focus ring */
+}
+
+.fertilizer-recommendation .php-email-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.fertilizer-recommendation .php-email-form button[type="submit"] {
+  background: #74b83a;
+  border: 0;
+  padding: 12px 30px;
+  color: #fff;
+  transition: 0.3s;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.fertilizer-recommendation .php-email-form button[type="submit"]:hover {
+  background: #5a942e; /* Darker shade on hover */
+}
+
+.fertilizer-recommendation .php-email-form .loading {
+  display: none;
+  background: #fff;
+  text-align: center;
+  padding: 15px;
+}
+
+.fertilizer-recommendation .php-email-form .error-message {
+  display: none;
+  color: #fff;
+  background: #ed3c0d;
+  text-align: left;
+  padding: 15px;
+  font-weight: 600;
+}
+
+.fertilizer-recommendation .php-email-form .sent-message {
+  display: none;
+  color: #fff;
+  background: #18d26e;
+  text-align: center;
+  padding: 15px;
+  font-weight: 600;
+}
+
+
+.coffee-plant-cards .coffee-plant-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.08);
+  padding: 0; /* Remove default padding for image */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Ensures image corners are rounded */
+  transition: all 0.3s ease-in-out;
+  border: 1px solid #eee; /* Light border for definition */
+}
+
+.coffee-plant-cards .coffee-plant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 35px rgba(0, 0, 0, 0.12);
+}
+
+.coffee-plant-cards .card-img {
+  position: relative;
+  overflow: hidden;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.coffee-plant-cards .card-img img {
+  width: 100%;
+  height: 220px; /* Fixed height for image consistency */
+  object-fit: cover; /* Ensures image covers the area */
+  transition: transform 0.3s ease;
+}
+
+.coffee-plant-cards .coffee-plant-card:hover .card-img img {
+  transform: scale(1.05);
+}
+
+.coffee-plant-cards .plant-type {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  background-color: #74b83a; /* Your primary green color */
+  color: #fff;
+  padding: 5px 15px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.coffee-plant-cards .coffee-plant-card h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 25px 25px 15px 25px;
+  line-height: 1.2;
+  color: #333;
+}
+
+.coffee-plant-cards .coffee-plant-card h3 a {
+  color: #333;
+  transition: 0.3s;
+}
+
+.coffee-plant-cards .coffee-plant-card h3 a:hover {
+  color: #74b83a; /* Primary green on hover */
+}
+
+.coffee-plant-cards .coffee-plant-card p {
+  padding: 0 25px;
+  font-size: 15px;
+  color: #666;
+  flex-grow: 1; /* Allows paragraph to take up available space */
+}
+
+.coffee-plant-cards .card-details {
+  padding: 15px 25px;
+  border-top: 1px solid #eee;
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap; /* Allows details to wrap on smaller screens */
+  gap: 10px; /* Space between detail items */
+}
+
+.coffee-plant-cards .card-details .detail-item {
+  display: flex;
+  align-items: center;
+  color: #555;
+  font-size: 14px;
+}
+
+.coffee-plant-cards .card-details .detail-item i {
+  color: #74b83a; /* Primary green for icons */
+  font-size: 1.1em;
+  margin-right: 8px;
+}
+
+.coffee-plant-cards .card-footer {
+  padding: 15px 25px 25px 25px;
+  display: flex;
+  justify-content: flex-end; /* Pushes button to the right */
+}
+
+.coffee-plant-cards .btn-learn-more {
+  display: inline-flex;
+  align-items: center;
+  background-color: #f0f0f0; /* Light background for button */
+  color: #74b83a;
+  padding: 8px 18px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.coffee-plant-cards .btn-learn-more:hover {
+  background-color: #74b83a;
+  color: #fff;
+}
+
+.coffee-plant-cards .btn-learn-more i {
+  margin-left: 8px;
+  transition: margin-left 0.3s ease;
+}
+
+.coffee-plant-cards .btn-learn-more:hover i {
+  margin-left: 12px;
+}

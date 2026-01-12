@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Coffee Variety Prediction</title>
+    <meta
+      name="description"
+      content="Predict the best coffee variety based on soil and farm data."
+    />
+    <meta
+      name="keywords"
+      content="coffee, variety, prediction, agriculture, soil, nutrients, farming, machine learning"
+    />
+
+    <!-- Favicons (adjust paths if necessary) -->
+    <link href="../static/assets/img/favicon.png" rel="icon" />
+    <link
+      href="../static/assets/img/apple-touch-icon.png"
+      rel="apple-touch-icon"
+    />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Marcellus:wght@400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Vendor CSS Files (adjust paths if necessary) -->
+    <link
+      href="../static/assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../static/assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link
+      href="../static/assets/vendor/swiper/swiper-bundle.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../static/assets/vendor/glightbox/css/glightbox.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Template Main CSS File (adjust paths if necessary) -->
+    <link href="../static/assets/css/main.css" rel="stylesheet" />
+    <!-- Custom CSS for forms (adjust path if necessary) -->
+    <link href="../static/css/fertilizer.css" rel="stylesheet" />
+
+    <!-- SweetAlert2 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+
+    <style>
+      /* Custom styles for the prediction button */
+      .predict-btn {
+        background-color: rgb(4, 82, 57); /* Default green for a primary action */
+        color: white;
+        border: 1px solid rgb(1, 109, 66);
+        padding: 12px 30px; /* Slightly larger padding */
+        border-radius: 8px; /* More rounded corners */
+        font-size: 1.1rem; /* Slightly larger font */
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease, border-color 0.3s ease,
+          transform 0.2s ease, opacity 0.3s ease;
+      }
+
+      .predict-btn:hover:not(:disabled) {
+        background-color: #0056b3;
+        border-color: #004085;
+        transform: translateY(-2px); /* Slight lift effect on hover */
+      }
+
+      .predict-btn:active:not(:disabled) {
+        transform: translateY(0); /* Return to original position on click */
+      }
+
+      .predict-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* SweetAlert custom styles */
+      .sweetalert-popup {
+        background-color: #fff; /* Light background */
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        color: #333;
+      }
+      .sweetalert-title {
+        color: #28a745; /* Green for success title */
+        font-family: "Marcellus", serif;
+        font-size: 1.8rem;
+      }
+      .sweetalert-content .list-group-item {
+        font-size: 1.1rem;
+        padding: 10px 15px;
+        border-bottom: 1px solid #eee;
+        background-color: #f9f9f9;
+      }
+      .sweetalert-content .list-group-item:last-child {
+        border-bottom: none;
+      }
+      .sweetalert-confirm-button {
+        background-color: #28a745 !important; /* Green button */
+        color: #fff !important;
+        border-radius: 5px;
+        padding: 10px 20px;
+        font-size: 1rem;
+      }
+      .sweetalert-confirm-button:focus {
+        box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25) !important;
+      }
+      .swal2-icon.swal2-success {
+        border-color: #28a745 !important;
+      }
+      .swal2-icon.swal2-success [class^="swal2-success-line"][class$=long] {
+        background-color: #28a745 !important;
+      }
+      .swal2-icon.swal2-success [class^="swal2-success-line"][class$=tip] {
+        background-color: #28a745 !important;
+      }
+      .swal2-icon.swal2-error {
+        border-color: #dc3545 !important;
+      }
+      .swal2-icon.swal2-error .swal2-x-mark {
+        color: #dc3545 !important;
+      }
+    </style>
+  </head>
+
+  <body class="fertilizer-recommendation-page">
+    <!-- Header (assuming you have a header.html include) -->
+    {% include 'header.html' %}
+
+    <main class="main">
+      <div
+        class="page-title dark-background"
+        data-aos="fade"
+        style="background-image: url(../static/assets/img/page-title-bg.webp)"
+      >
+        <div class="container position-relative">
+          <h1>Coffee Variety Prediction</h1>
+          <p>Home / Coffee Variety Prediction</p>
+          <nav class="breadcrumbs">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li class="current">Coffee Variety Prediction</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <section id="variety-prediction" class="variety-prediction section">
+        <div class="container" data-aos="fade">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="info text-center mb-5">
+                <h3>Predict the Best Coffee Variety</h3>
+                <p>
+                  Enter your soil and farm details to get a recommendation for
+                  the most suitable coffee variety.
+                </p>
+              </div>
+
+              <!-- Flash messages using SweetAlert -->
+              {% with messages = get_flashed_messages(with_categories=true) %} {%
+              if messages %}
+              <script type="text/javascript">
+                document.addEventListener("DOMContentLoaded", function () {
+                  {% for category, message in messages %}
+                  Swal.fire({
+                    icon: "{{ 'error' if category == 'danger' else 'success' if category == 'success' else 'warning' if category == 'warning' else 'info' }}",
+                    title: "{{ message | safe }}",
+                    showConfirmButton: true,
+                    confirmButtonText: 'OK',
+                    customClass: {
+                      container: 'sweetalert-container',
+                      popup: 'sweetalert-popup',
+                      header: 'sweetalert-header',
+                      title: 'sweetalert-title',
+                      content: 'sweetalert-content',
+                      confirmButton: 'sweetalert-confirm-button'
+                    }
+                  });
+                  {% endfor %}
+                });
+              </script>
+              {% endif %} {% endwith %}
+
+              <form action="/predict_variety" method="POST" id="varietyForm">
+                <div class="row">
+                  <div class="col-md-6 form-group">
+                    <label for="Soil_pH">Soil pH</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      name="Soil_pH"
+                      class="form-control"
+                      id="Soil_pH"
+                      placeholder="Between 4.7 – 6.9"
+                      required
+                      min="4.7"
+                      max="6.9"
+                      value="{{ input_data.Soil_pH if input_data.Soil_pH is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-6 form-group mt-3 mt-md-0">
+                    <label for="Organic_Carbon_percent"
+                      >Organic Carbon (%)</label
+                    >
+                    <input
+                      type="number"
+                      step="0.01"
+                      name="Organic_Carbon_percent"
+                      class="form-control"
+                      id="Organic_Carbon_percent"
+                      placeholder="Between 0.82 – 3.35"
+                      required
+                      min="0.82"
+                      max="3.35"
+                      value="{{ input_data['Organic Carbon (%)'] if input_data['Organic Carbon (%)'] is not none else '' }}"
+                    />
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-4 form-group">
+                    <label for="Available_N_kg_ha">Available N (kg/ha)</label>
+                    <input
+                      type="number"
+                      name="Available_N_kg_ha"
+                      class="form-control"
+                      id="Available_N_kg_ha"
+                      placeholder="Between 109 – 388"
+                      required
+                      min="109"
+                      max="388"
+                      step="1"
+                      value="{{ input_data['Available N (kg/ha)'] if input_data['Available N (kg/ha)'] is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-4 form-group mt-3 mt-md-0">
+                    <label for="Available_P2O5_kg_ha"
+                      >Available P2O5 (kg/ha)</label
+                    >
+                    <input
+                      type="number"
+                      name="Available_P2O5_kg_ha"
+                      class="form-control"
+                      id="Available_P2O5_kg_ha"
+                      placeholder="Between 10 – 79"
+                      required
+                      min="10"
+                      max="79"
+                      step="1"
+                      value="{{ input_data['Available P2O5 (kg/ha)'] if input_data['Available P2O5 (kg/ha)'] is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-4 form-group mt-3 mt-md-0">
+                    <label for="Available_K2O_kg_ha"
+                      >Available K2O (kg/ha)</label
+                    >
+                    <input
+                      type="number"
+                      name="Available_K2O_kg_ha"
+                      class="form-control"
+                      id="Available_K2O_kg_ha"
+                      placeholder="Between 80 – 382"
+                      required
+                      min="80"
+                      max="382"
+                      step="1"
+                      value="{{ input_data['Available K2O (kg/ha)'] if input_data['Available K2O (kg/ha)'] is not none else '' }}"
+                    />
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-3 form-group">
+                    <label for="Available_Ca_ppm">Available Ca (ppm)</label>
+                    <input
+                      type="number"
+                      name="Available_Ca_ppm"
+                      class="form-control"
+                      id="Available_Ca_ppm"
+                      placeholder="Between 404 – 1496"
+                      required
+                      min="404"
+                      max="1496"
+                      step="1"
+                      value="{{ input_data['Available Ca (ppm)'] if input_data['Available Ca (ppm)'] is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-3 form-group mt-3 mt-md-0">
+                    <label for="Available_Mg_ppm">Available Mg (ppm)</label>
+                    <input
+                      type="number"
+                      name="Available_Mg_ppm"
+                      class="form-control"
+                      id="Available_Mg_ppm"
+                      placeholder="Between 70 – 284"
+                      required
+                      min="70"
+                      max="284"
+                      step="1"
+                      value="{{ input_data['Available Mg (ppm)'] if input_data['Available Mg (ppm)'] is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-3 form-group mt-3 mt-md-0">
+                    <label for="Available_S_ppm">Available S (ppm)</label>
+                    <input
+                      type="number"
+                      name="Available_S_ppm"
+                      class="form-control"
+                      id="Available_S_ppm"
+                      placeholder="Between 5 – 30"
+                      required
+                      min="5"
+                      max="30"
+                      step="1"
+                      value="{{ input_data['Available S (ppm)'] if input_data['Available S (ppm)'] is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-3 form-group mt-3 mt-md-0">
+                    <label for="Available_Zn_ppm">Available Zn (ppm)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      name="Available_Zn_ppm"
+                      class="form-control"
+                      id="Available_Zn_ppm"
+                      placeholder="Between 0.6 – 2.1"
+                      required
+                      min="0.6"
+                      max="2.1"
+                      value="{{ input_data['Available Zn (ppm)'] if input_data['Available Zn (ppm)'] is not none else '' }}"
+                    />
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-4 form-group">
+                    <label for="Available_B_ppm">Available B (ppm)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      name="Available_B_ppm"
+                      class="form-control"
+                      id="Available_B_ppm"
+                      placeholder="Between 0.2 – 0.9"
+                      required
+                      min="0.2"
+                      max="0.9"
+                      value="{{ input_data['Available B (ppm)'] if input_data['Available B (ppm)'] is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-4 form-group mt-3 mt-md-0">
+                    <label for="Plant_Age_years">Plant Age (Years)</label>
+                    <input
+                      type="number"
+                      name="Plant_Age_years"
+                      class="form-control"
+                      id="Plant_Age_years"
+                      placeholder="Between 1 – 20"
+                      required
+                      min="1"
+                      max="20"
+                      step="1"
+                      value="{{ input_data['Plant Age (Years)'] if input_data['Plant Age (Years)'] is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-4 form-group mt-3 mt-md-0">
+                    <label for="Location_District">Location District</label>
+                    <select
+                      name="Location_District"
+                      class="form-control"
+                      id="Location_District"
+                      required
+                    >
+                      <option value="">Select Location District</option>
+                      {% for district in districts %}
+                      <option
+                        value="{{ district }}"
+                        {%
+                        if
+                        input_data
+                        and
+                        input_data['Location District']
+                        ==
+                        district
+                        %}selected{%
+                        endif
+                        %}
+                      >
+                        {{ district }}
+                      </option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-6 form-group">
+                    <label for="Target_Yield_kg_clean_coffee_ha"
+                      >Target Yield (kg clean coffee/ha)</label
+                    >
+                    <input
+                      type="number"
+                      name="Target_Yield_kg_clean_coffee_ha"
+                      class="form-control"
+                      id="Target_Yield_kg_clean_coffee_ha"
+                      placeholder="e.g., 1500"
+                      required
+                      min="100"
+                      max="3000"
+                      step="1"
+                      value="{{ input_data['Target Yield (kg clean coffee/ha)'] if input_data['Target Yield (kg clean coffee/ha)'] is not none else '' }}"
+                    />
+                  </div>
+                  <div class="col-md-6 form-group mt-3 mt-md-0"></div>
+                </div>
+
+                <div class="text-center mt-4">
+                  <button type="submit" id="predictVarietyBtn" class="predict-btn">
+                    Predict Variety
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (assuming you have a footer.html include) -->
+    {% include "footer.html" %}
+
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+      ><i class="bi bi-arrow-up-short"></i
+    ></a>
+
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files (adjust paths if necessary) -->
+    <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- REMOVED: <script src="../static/assets/vendor/php-email-form/validate.js"></script> -->
+    <script src="../static/assets/vendor/aos/aos.js"></script>
+    <script src="../static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="../static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+    <!-- Template Main JS File (adjust path if necessary) -->
+    <script src="../static/assets/js/main.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+      // Function to display predicted variety and probabilities
+      function showVarietyPredictionModal(predictedVariety, probabilities) {
+        let probaHtml = '<ul class="list-group list-group-flush mt-3">';
+        for (const variety in probabilities) {
+          probaHtml += `<li class="list-group-item d-flex justify-content-between align-items-center">
+                          ${variety}:
+                          <span class="badge bg-primary rounded-pill">${(probabilities[variety] * 100).toFixed(2)}%</span>
+                        </li>`;
+        }
+        probaHtml += '</ul>';
+
+        Swal.fire({
+          title: "Predicted Coffee Variety:",
+          html: `
+            <h4 style="color: #045239; margin-top: 15px;">${predictedVariety}</h4>
+            <hr>
+            <p>Confidence:</p>
+            ${probaHtml}
+          `,
+          icon: "success",
+          confirmButtonText: "Got It!",
+          customClass: {
+            container: "sweetalert-container",
+            popup: "sweetalert-popup",
+            header: "sweetalert-header",
+            title: "sweetalert-title",
+            content: "sweetalert-content",
+            confirmButton: "sweetalert-confirm-button",
+          },
+        });
+      }
+
+      // Function to display error messages
+      function showErrorModal(title, message) {
+        Swal.fire({
+          icon: "error",
+          title: title || "Prediction Error",
+          html: `<p>${message}</p>`,
+          confirmButtonText: "Got It!",
+          customClass: {
+            container: "sweetalert-container",
+            popup: "sweetalert-popup",
+            header: "sweetalert-header",
+            title: "sweetalert-title",
+            content: "sweetalert-content",
+            confirmButton: "sweetalert-confirm-button",
+          },
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Jinja2 variables passed from Flask backend
+        const predictedVariety = {{ predicted_variety | tojson }};
+        const predictionProbabilities = {{ prediction_probabilities | tojson }};
+        const errorMessage = {{ error | tojson }};
+
+        // Display prediction or error if available
+        if (predictedVariety !== null && predictedVariety !== undefined) {
+          showVarietyPredictionModal(predictedVariety, predictionProbabilities);
+        } else if (errorMessage !== null && errorMessage !== undefined) {
+          showErrorModal("Prediction Failed", errorMessage);
+        }
+
+        // The form now submits directly to Flask, so no client-side fetch needed here.
+        // The 'php-email-form' class was removed from the form.
+      });
+    </script>
+  </body>
+</html>

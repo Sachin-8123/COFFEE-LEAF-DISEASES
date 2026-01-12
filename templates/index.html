@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Coffee Plantation</title>
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <!-- Favicons -->
+    <link href="../static/assets/img/coffeebg.png" rel="icon" />
+    <link
+      href="../static/assets/img/apple-touch-icon.png"
+      rel="apple-touch-icon"
+    />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Marcellus:wght@400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Vendor CSS Files -->
+    <link
+      href="../static/assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../static/assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link
+      href="../static/assets/vendor/swiper/swiper-bundle.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../static/assets/vendor/glightbox/css/glightbox.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Main CSS File -->
+    <link href="../static/assets/css/main.css" rel="stylesheet" />
+
+    <!-- =======================================================
+  * Template Name: AgriCulture
+  * Template URL: https://bootstrapmade.com/agriculture-bootstrap-website-template/
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+  </head>
+
+  <body class="index-page">
+    {% include 'header.html' %}
+
+    <main class="main">
+      <!-- Hero Section -->
+ <section id="hero" class="hero section dark-background">
+  <div
+    id="hero-carousel"
+    class="carousel slide carousel-fade"
+    data-bs-ride="carousel"
+    data-bs-interval="5000"
+  >
+    <!-- Carousel Item 1 -->
+    <div class="carousel-item active">
+      <img src="../static/assets/img/hero_1.jpg" alt="Coffee leaf disease detection" />
+      <div class="carousel-container">
+        <h2>AI-Powered Coffee Leaf Disease Detection</h2>
+        <p>
+          Instantly detect coffee leaf diseases using advanced image recognition. Protect crops early and ensure better yield with our deep learning models.
+        </p>
+      </div>
+    </div>
+
+    <!-- Carousel Item 2 -->
+    <div class="carousel-item">
+      <img src="../static/assets/img/hero_2.jpg" alt="Weather forecasting for coffee farming" />
+      <div class="carousel-container">
+        <h2>Accurate Weather Forecasting</h2>
+        <p>
+          Stay informed with real-time weather updates tailored for your plantation. Plan irrigation and fertilization efficiently to improve productivity.
+        </p>
+      </div>
+    </div>
+
+    <!-- Carousel Item 3 -->
+    <div class="carousel-item">
+      <img src="../static/assets/img/hero_3.jpg" alt="Fertilizer recommendation system" />
+      <div class="carousel-container">
+        <h2>Smart Fertilizer Recommendations</h2>
+        <p>
+          Get personalized fertilizer suggestions based on soil health, crop type, and weather conditions to maximize growth and minimize waste.
+        </p>
+      </div>
+    </div>
+
+    <!-- Carousel Item 4 -->
+    <div class="carousel-item">
+      <img src="../static/assets/img/hero_4.jpg" alt="Coffee yield prediction using ML" />
+      <div class="carousel-container">
+        <h2>Yield Prediction Made Easy</h2>
+        <p>
+          Predict expected yield using historical and real-time farm data. Make informed decisions and forecast revenue with confidence.
+        </p>
+      </div>
+    </div>
+
+    <!-- Carousel Item 5 -->
+    <div class="carousel-item">
+      <img src="../static/assets/img/hero_5.jpeg" alt="Recommended coffee varieties" />
+      <div class="carousel-container">
+        <h2>Choose the Right Coffee Variety</h2>
+        <p>
+          Discover the best coffee variety suited for your farm's climate and soil. Our AI guides you toward sustainable and profitable choices.
+        </p>
+      </div>
+    </div>
+
+    <!-- Carousel Controls -->
+    <a
+      class="carousel-control-prev"
+      href="#hero-carousel"
+      role="button"
+      data-bs-slide="prev"
+    >
+      <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
+    </a>
+
+    <a
+      class="carousel-control-next"
+      href="#hero-carousel"
+      role="button"
+      data-bs-slide="next"
+    >
+      <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
+    </a>
+
+    <ol class="carousel-indicators"></ol>
+  </div>
+</section>
+
+      <!-- /Hero Section -->
+
+      <!-- Disease Prediction Section -->
+      <section id="services" class="services section">
+        {% include 'disease.html' %}
+      </section>
+      <!-- /Disease Prediction Section -->
+
+      <!-- Weather Forecasting Section -->
+      <section
+        style="
+          display: flex;
+          /* align-items: center; */
+          justify-content: center;
+          background-color: #116530;
+          padding: 0%;
+          height: 100vh;
+        "
+      >
+        <div id="weatherforecasting" class="p-3 mt-3 h-100"></div>
+        {% include 'weather.html' %}
+      </section>
+      <!-- /Weather Forecasting Section -->
+
+      <!-- About Section -->
+   <section id="about" class="about section">
+  <div class="content">
+    <div class="container">
+      <div class="row">
+        <!-- Image Column -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img
+            src="../static/assets/img/img_long_5.jpg"
+            alt="Coffee farming technology"
+            class="img-fluid img-overlap"
+            data-aos="zoom-out"
+          />
+        </div>
+
+        <!-- Text Content Column -->
+        <div class="col-lg-5 ml-auto" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="content-subtitle text-white opacity-50">Why Choose Us</h3>
+          <h2 class="content-title mb-4">
+            Empowering Farmers with <strong>AI-driven Agriculture</strong>
+          </h2>
+          <p class="opacity-50">
+            Our intelligent system supports coffee farmers through disease detection,
+            weather prediction, yield forecasting, and customized fertilizer and variety recommendations.
+            We combine agricultural expertise with machine learning to enhance decision-making and sustainability.
+          </p>
+
+          <div class="row my-5">
+            <!-- Feature 1 -->
+            <div class="col-lg-12 d-flex align-items-start mb-4">
+              <i class="bi bi-search me-4 display-6"></i>
+              <div>
+                <h4 class="m-0 h5 text-white">Leaf Disease Detection</h4>
+                <p class="text-white opacity-50">
+                  Upload a coffee leaf image and instantly detect diseases with our deep learning model.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-lg-12 d-flex align-items-start mb-4">
+              <i class="bi bi-cloud-sun me-4 display-6"></i>
+              <div>
+                <h4 class="m-0 h5 text-white">Smart Weather Forecasting</h4>
+                <p class="text-white opacity-50">
+                  Accurate, location-based weather predictions to help you plan your farming activities effectively.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-lg-12 d-flex align-items-start">
+              <i class="bi bi-bar-chart-line me-4 display-6"></i>
+              <div>
+                <h4 class="m-0 h5 text-white">Yield & Fertilizer Insights</h4>
+                <p class="text-white opacity-50">
+                  Get yield estimates and AI-recommended fertilizer plans tailored to your soil and climate conditions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div> <!-- End Text Content Column -->
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- /About Section -->
+
+      <!-- About 3 Section -->
+  <section id="about-3" class="about-3 section">
+  <div class="container">
+    <div class="row gy-4 justify-content-between align-items-center">
+      
+      <!-- Image and Video -->
+      <div class="col-lg-6 order-lg-2 position-relative" data-aos="zoom-out">
+        <img
+          src="../static/assets/img/img_sq_1.jpg"
+          alt="AI in Coffee Farming"
+          class="img-fluid"
+        />
+        <a
+          href="https://www.youtube.com/watch?v=Y7f98aduVJ8"
+          class="glightbox pulsating-play-btn"
+        >
+          <span class="play"><i class="bi bi-play-fill"></i></span>
+        </a>
+      </div>
+
+      <!-- Text Content -->
+      <div class="col-lg-5 order-lg-1" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="content-title mb-4">Revolutionizing Coffee Farming with AI</h2>
+        <p class="mb-4">
+          Our intelligent system assists coffee growers by detecting leaf diseases early,
+          predicting weather conditions, suggesting optimal fertilizers, and recommending suitable coffee varieties.
+          Empower your farm with technology that increases yield, reduces loss, and supports sustainability.
+        </p>
+        <ul class="list-unstyled list-check">
+          <li>AI-based disease detection from leaf images</li>
+          <li>Location-based weather forecasting</li>
+          <li>Personalized yield and fertilizer recommendations</li>
+        </ul>
+
+        <p><a href="#contact" class="btn-cta">Get in touch</a></p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+      <!-- /About 3 Section -->
+
+
+
+      <!-- Testimonials Section -->
+<section class="testimonials-12 testimonials section" id="testimonials">
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>TESTIMONIALS</h2>
+    <p>What farmers and experts are saying about our smart agriculture platform</p>
+  </div>
+  <!-- End Section Title -->
+
+  <div class="testimonial-wrap">
+    <div class="container">
+      <div class="row">
+        <!-- Testimonial 1 -->
+        <div class="col-md-6 mb-4 mb-md-4">
+          <div class="testimonial">
+            <img
+              src="../static/assets/img/testimonials/testimonials-1.jpg"
+              alt="Testimonial author"
+            />
+            <blockquote>
+              <p>
+                “The leaf disease detection feature helped me identify early signs of coffee rust. I treated it before it spread. Truly life-saving tech!”
+              </p>
+            </blockquote>
+            <p class="client-name">James Smith, Coffee Farmer</p>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="col-md-6 mb-4 mb-md-4">
+          <div class="testimonial">
+            <img
+              src="../static/assets/img/testimonials/testimonials-2.jpg"
+              alt="Testimonial author"
+            />
+            <blockquote>
+              <p>
+                “With the weather forecasting tool, I can plan my irrigation schedule better and avoid losses during sudden rains.”
+              </p>
+            </blockquote>
+            <p class="client-name">Kate Smith, Estate Owner</p>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="col-md-6 mb-4 mb-md-4">
+          <div class="testimonial">
+            <img
+              src="../static/assets/img/testimonials/testimonials-3.jpg"
+              alt="Testimonial author"
+            />
+            <blockquote>
+              <p>
+                “I’ve been using the fertilizer recommendation system for 2 seasons now. It’s saved money and improved crop health significantly.”
+              </p>
+            </blockquote>
+            <p class="client-name">Claire Anderson, Agronomist</p>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="col-md-6 mb-4 mb-md-4">
+          <div class="testimonial">
+            <img
+              src="../static/assets/img/testimonials/testimonials-4.jpg"
+              alt="Testimonial author"
+            />
+            <blockquote>
+              <p>
+                “Yield prediction and coffee variety suggestions from this app have helped our community plan smarter and harvest better.”
+              </p>
+            </blockquote>
+            <p class="client-name">Dan Smith, Farmer Cooperative Leader</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- /Testimonials Section -->
+
+      <!-- Recent Posts Section -->
+   <section id="recent-posts" class="recent-posts section">
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Recent Posts</h2>
+    <p>Stay updated with smart farming trends and AI breakthroughs in coffee agriculture</p>
+  </div>
+  <!-- End Section Title -->
+
+  <div class="container">
+    <div class="row gy-5">
+      
+      <!-- Post 1 -->
+      <div class="col-xl-4 col-md-6">
+        <div class="post-item position-relative h-100" data-aos="fade-up" data-aos-delay="100">
+          <div class="post-img position-relative overflow-hidden">
+            <img src="../static/assets/img/blog/blog-1.jpg" class="img-fluid" alt="" />
+            <span class="post-date">December 12</span>
+          </div>
+
+          <div class="post-content d-flex flex-column">
+            <h3 class="post-title">Detecting Coffee Leaf Rust Using AI</h3>
+
+            <div class="meta d-flex align-items-center">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-person"></i>
+                <span class="ps-2">Julia Parker</span>
+              </div>
+              <span class="px-3 text-black-50">/</span>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-folder2"></i>
+                <span class="ps-2">Crop Health</span>
+              </div>
+            </div>
+
+            <hr />
+
+            <a href="blog-details.html" class="readmore stretched-link">
+              <span>Read More</span><i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="col-xl-4 col-md-6">
+        <div class="post-item position-relative h-100" data-aos="fade-up" data-aos-delay="200">
+          <div class="post-img position-relative overflow-hidden">
+            <img src="../static/assets/img/blog/blog-2.jpg" class="img-fluid" alt="" />
+            <span class="post-date">July 17</span>
+          </div>
+
+          <div class="post-content d-flex flex-column">
+            <h3 class="post-title">How AI Helps Farmers Predict Rainfall</h3>
+
+            <div class="meta d-flex align-items-center">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-person"></i>
+                <span class="ps-2">Mario Douglas</span>
+              </div>
+              <span class="px-3 text-black-50">/</span>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-folder2"></i>
+                <span class="ps-2">Smart Weather</span>
+              </div>
+            </div>
+
+            <hr />
+
+            <a href="blog-details.html" class="readmore stretched-link">
+              <span>Read More</span><i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="col-xl-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="post-item position-relative h-100">
+          <div class="post-img position-relative overflow-hidden">
+            <img src="../static/assets/img/blog/blog-3.jpg" class="img-fluid" alt="" />
+            <span class="post-date">September 05</span>
+          </div>
+
+          <div class="post-content d-flex flex-column">
+            <h3 class="post-title">Choosing the Right Fertilizer Using Data</h3>
+
+            <div class="meta d-flex align-items-center">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-person"></i>
+                <span class="ps-2">Lisa Hunter</span>
+              </div>
+              <span class="px-3 text-black-50">/</span>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-folder2"></i>
+                <span class="ps-2">Sustainable Farming</span>
+              </div>
+            </div>
+
+            <hr />
+
+            <a href="blog-details.html" class="readmore stretched-link">
+              <span>Read More</span><i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+      <!-- /Recent Posts Section -->
+    </main>
+
+    {% include 'footer.html' %}
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+      ><i class="bi bi-arrow-up-short"></i
+    ></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/assets/vendor/php-email-form/validate.js"></script>
+    <script src="../static/assets/vendor/aos/aos.js"></script>
+    <script src="../static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="../static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="../static/assets/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Coffee Yield Prediction</title>
+    <meta
+      name="description"
+      content="Predict your coffee yield based on soil and plant data."
+    />
+    <meta
+      name="keywords"
+      content="coffee, yield, prediction, agriculture, soil, nutrients, farming, machine learning"
+    />
+
+    <link href="../static/assets/img/favicon.png" rel="icon" />
+    <link
+      href="../static/assets/img/apple-touch-icon.png"
+      rel="apple-touch-icon"
+    />
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Marcellus:wght@400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="../static/assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../static/assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link
+      href="../static/assets/vendor/swiper/swiper-bundle.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="../static/assets/vendor/glightbox/css/glightbox.min.css"
+      rel="stylesheet"
+    />
+
+    <link href="../static/assets/css/main.css" rel="stylesheet" />
+    <link href="../static/css/fertilizer.css" rel="stylesheet" />
+    <script
+      src="https://code.jquery.com/jquery-3.6.4.min.js"
+      integrity="sha256-pvPwL3j3U+4YxWZxdRb5M16zMplzzWJp3yDW9Z8nD4I="
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+
+    <style>
+      /* Styles for the Prediction Button */
+      .predict-btn {
+        background-color: rgb(4, 82, 57); /* Default green for a primary action */
+        color: white;
+        border: 1px solid rgb(1, 109, 66);
+        padding: 12px 30px; /* Slightly larger padding */
+        border-radius: 8px; /* More rounded corners */
+        font-size: 1.1rem; /* Slightly larger font */
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease, border-color 0.3s ease,
+          transform 0.2s ease;
+      }
+
+      .predict-btn:hover {
+        background-color: #0056b3;
+        border-color: #004085;
+        transform: translateY(-2px); /* Slight lift effect on hover */
+      }
+
+      .predict-btn:active {
+        transform: translateY(0); /* Return to original position on click */
+      }
+
+      /* Style for when a prediction has been successfully displayed */
+      .predict-btn.success-state {
+        background-color: #28a745; /* Green for success */
+        border-color: #28a745;
+      }
+
+      .predict-btn.success-state:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+      }
+
+      /* SweetAlert custom styles (already present, just ensuring they are here) */
+      .sweetalert-popup {
+        background-color: #fff; /* Light background */
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        color: #333;
+      }
+      .sweetalert-title {
+        color: #28a745; /* Green for success title */
+        font-family: "Marcellus", serif;
+        font-size: 1.8rem;
+      }
+      .sweetalert-content .list-group-item {
+        font-size: 1.1rem;
+        padding: 10px 15px;
+        border-bottom: 1px solid #eee;
+        background-color: #f9f9f9;
+      }
+      .sweetalert-content .list-group-item:last-child {
+        border-bottom: none;
+      }
+      .sweetalert-confirm-button {
+        background-color: #28a745 !important; /* Green button */
+        color: #fff !important;
+        border-radius: 5px;
+        padding: 10px 20px;
+        font-size: 1rem;
+      }
+      .sweetalert-confirm-button:focus {
+        box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25) !important;
+      }
+      .swal2-icon.swal2-success {
+        border-color: #28a745 !important;
+      }
+      .swal2-icon.swal2-success [class^="swal2-success-line"][class$=long] {
+        background-color: #28a745 !important;
+      }
+      .swal2-icon.swal2-success [class^="swal2-success-line"][class$=tip] {
+        background-color: #28a745 !important;
+      }
+      .swal2-icon.swal2-error {
+        border-color: #dc3545 !important;
+      }
+      .swal2-icon.swal2-error .swal2-x-mark {
+        color: #dc3545 !important;
+      }
+    </style>
+  </head>
+
+  <body class="fertilizer-recommendation-page">
+    {% include 'header.html' %}
+
+    <main class="main">
+      <div
+        class="page-title dark-background"
+        data-aos="fade"
+        style="background-image: url(../static/assets/img/page-title-bg.webp)"
+      >
+        <div class="container position-relative">
+          <h1>Coffee Yield Prediction</h1>
+          <p>Home / Coffee Yield Prediction</p>
+          <nav class="breadcrumbs">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li class="current">Coffee Yield Prediction</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <section id="yield-prediction" class="yield-prediction section">
+        <div class="container" data-aos="fade">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="info text-center mb-5">
+                <h3>Predict Your Coffee Yield</h3>
+                <p>
+                  Please provide the following details about your soil and
+                  coffee crop to receive a predicted yield.
+                </p>
+              </div>
+
+              {% with messages = get_flashed_messages(with_categories=true) %} {%
+              if messages %}
+              <script type="text/javascript">
+                document.addEventListener("DOMContentLoaded", function () {
+                  {% for category, message in messages %}
+                  Swal.fire({
+                    icon: "{{ 'error' if category == 'danger' else 'success' if category == 'success' else 'warning' if category == 'warning' else 'info' }}",
+                    title: "{{ message | safe }}",
+                    showConfirmButton: true, // Keep confirm button for messages
+                    confirmButtonText: 'OK',
+                    customClass: {
+                      container: 'sweetalert-container',
+                      popup: 'sweetalert-popup',
+                      header: 'sweetalert-header',
+                      title: 'sweetalert-title',
+                      content: 'sweetalert-content',
+                      confirmButton: 'sweetalert-confirm-button'
+                    }
+                  });
+                  {% endfor %}
+                });
+              </script>
+              {% endif %} {% endwith %}
+
+              <form
+                action="/predict_yield"
+                method="POST"
+                id="yieldForm"
+                role="form"
+              >
+                <div class="row">
+                  <div class="col-md-6 form-group">
+                    <label for="Soil_pH">Soil pH</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      name="Soil_pH"
+                      class="form-control"
+                      id="Soil_pH"
+                      placeholder="Between 4.7 – 6.9"
+                      required
+                      min="4.7"
+                      max="6.9"
+            
+                    />
+                  </div>
+                  <div class="col-md-6 form-group mt-3 mt-md-0">
+                    <label for="Organic_Carbon_percent"
+                      >Organic Carbon (%)</label
+                    >
+                    <input
+                      type="number"
+                      step="0.01"
+                      name="Organic_Carbon_percent"
+                      class="form-control"
+                      id="Organic_Carbon_percent"
+                      placeholder="Between 0.82 – 3.35"
+                      required
+                      min="0.82"
+                      max="3.35"
+                    
+                    />
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-4 form-group">
+                    <label for="Available_N_kg_ha">Available N (kg/ha)</label>
+                    <input
+                      type="number"
+                      name="Available_N_kg_ha"
+                      class="form-control"
+                      id="Available_N_kg_ha"
+                      placeholder="Between 109 – 388"
+                      required
+                      min="109"
+                      max="388"
+                      step="1"
+                 
+                    />
+                  </div>
+                  <div class="col-md-4 form-group mt-3 mt-md-0">
+                    <label for="Available_P2O5_kg_ha"
+                      >Available P2O5 (kg/ha)</label
+                    >
+                    <input
+                      type="number"
+                      name="Available_P2O5_kg_ha"
+                      class="form-control"
+                      id="Available_P2O5_kg_ha"
+                      placeholder="Between 10 – 79"
+                      required
+                      min="10"
+                      max="79"
+                      step="1"
+                    
+                    />
+                  </div>
+                  <div class="col-md-4 form-group mt-3 mt-md-0">
+                    <label for="Available_K2O_kg_ha"
+                      >Available K2O (kg/ha)</label
+                    >
+                    <input
+                      type="number"
+                      name="Available_K2O_kg_ha"
+                      class="form-control"
+                      id="Available_K2O_kg_ha"
+                      placeholder="Between 80 – 382"
+                      required
+                      min="80"
+                      max="382"
+                      step="1"
+                  
+                    />
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-3 form-group">
+                    <label for="Available_Ca_ppm">Available Ca (ppm)</label>
+                    <input
+                      type="number"
+                      name="Available_Ca_ppm"
+                      class="form-control"
+                      id="Available_Ca_ppm"
+                      placeholder="Between 404 – 1496"
+                      required
+                      min="404"
+                      max="1496"
+                      step="1"
+                    
+                    />
+                  </div>
+                  <div class="col-md-3 form-group mt-3 mt-md-0">
+                    <label for="Available_Mg_ppm">Available Mg (ppm)</label>
+                    <input
+                      type="number"
+                      name="Available_Mg_ppm"
+                      class="form-control"
+                      id="Available_Mg_ppm"
+                      placeholder="Between 70 – 284"
+                      required
+                      min="70"
+                      max="284"
+                      step="1"
+                   
+                    />
+                  </div>
+                  <div class="col-md-3 form-group mt-3 mt-md-0">
+                    <label for="Available_S_ppm">Available S (ppm)</label>
+                    <input
+                      type="number"
+                      name="Available_S_ppm"
+                      class="form-control"
+                      id="Available_S_ppm"
+                      placeholder="Between 5 – 30"
+                      required
+                      min="5"
+                      max="30"
+                      step="1"
+                    
+                    />
+                  </div>
+                  <div class="col-md-3 form-group mt-3 mt-md-0">
+                    <label for="Available_Zn_ppm">Available Zn (ppm)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      name="Available_Zn_ppm"
+                      class="form-control"
+                      id="Available_Zn_ppm"
+                      placeholder="Between 0.6 – 2.1"
+                      required
+                      min="0.6"
+                      max="2.1"
+                   
+                    />
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-4 form-group">
+                    <label for="Available_B_ppm">Available B (ppm)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      name="Available_B_ppm"
+                      class="form-control"
+                      id="Available_B_ppm"
+                      placeholder="Between 0.2 – 0.9"
+                      required
+                      min="0.2"
+                      max="0.9"
+                    
+                    />
+                  </div>
+                  <div class="col-md-4 form-group mt-3 mt-md-0">
+                    <label for="Plant_Age_years">Plant Age (Years)</label>
+                    <input
+                      type="number"
+                      name="Plant_Age_years"
+                      class="form-control"
+                      id="Plant_Age_years"
+                      placeholder="Between 1 – 20"
+                      required
+                      min="1"
+                      max="20"
+                      step="1"
+                     
+                    />
+                  </div>
+                  <div class="col-md-4 form-group mt-3 mt-md-0">
+                    <label for="Location_District">Location District</label>
+                    <select
+                      name="Location_District"
+                      class="form-control"
+                      id="Location_District"
+                      required
+                    >
+                      <option value="">Select Location District</option>
+                      {% for district in districts %}
+                      <option
+                        value="{{ district }}"
+                       
+                      >
+                        {{ district }}
+                      </option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-6 form-group">
+                    <label for="Coffee_Type_Planted"
+                      >Coffee Type Planted</label
+                    >
+                    <select
+                      name="Coffee_Type_Planted"
+                      class="form-control"
+                      id="Coffee_Type_Planted"
+                      required
+                    >
+                      <option value="">Select Coffee Type</option>
+                      {% for coffee_type in coffee_types %}
+                      <option
+                        value="{{ coffee_type }}"
+                       
+                      >
+                        {{ coffee_type }}
+                      </option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="col-md-6 form-group mt-3 mt-md-0"></div>
+                </div>
+
+                <div class="text-center mt-4">
+                  <button type="submit" id="predictBtn" class="predict-btn">
+                    Predict Yield
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section id="coffee-plant-cards" class="coffee-plant-cards section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title text-center">
+          <h2>Our Coffee Varieties</h2>
+          <p>Explore the different types of coffee plants we cultivate.</p>
+        </div>
+
+        <div class="row gy-4">
+          <div
+            class="col-lg-4 col-md-6 d-flex align-items-stretch"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+          >
+            <div class="coffee-plant-card">
+              <div class="card-img">
+                <img
+                  src="../static/a.jpeg"
+                  class="img-fluid"
+                  alt="Arabica Coffee Plant"
+                />
+                <span class="plant-type">Arabica Coffee</span>
+              </div>
+              <h3><a href="#">Typica Variety</a></h3>
+              <p>
+                Known for its elegant, complex, and aromatic cup profile.
+                Typically grown at high altitudes.
+              </p>
+              <div class="card-details">
+                <div class="detail-item">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>High Altitudes</span>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-droplet-half"></i>
+                  <span>Shade Loving</span>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-sun-fill"></i>
+                  <span>Delicate</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <a href="#" class="btn-learn-more"
+                  >Learn More <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6 d-flex align-items-stretch"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <div class="coffee-plant-card">
+              <div class="card-img">
+                <img
+                  src="../static/c.jpeg"
+                  class="img-fluid"
+                  alt="Robusta Coffee Plant"
+                />
+                <span class="plant-type">Robusta Coffee</span>
+              </div>
+              <h3><a href="#">Canephora Variety</a></h3>
+              <p>
+                Features a strong, full-bodied taste with a higher caffeine
+                content, thriving in warmer climates.
+              </p>
+              <div class="card-details">
+                <div class="detail-item">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>Lower Altitudes</span>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-sun-fill"></i>
+                  <span>Sun Tolerant</span>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-lightning-fill"></i>
+                  <span>Hardy</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <a href="#" class="btn-learn-more"
+                  >Learn More <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6 d-flex align-items-stretch"
+            data-aos="zoom-in"
+            data-aos-delay="300"
+          >
+            <div class="coffee-plant-card">
+              <div class="card-img">
+                <img
+                  src="../static/b.jpeg"
+                  class="img-fluid"
+                  alt="Specialty Coffee Plant"
+                />
+                <span class="plant-type">Specialty Coffee</span>
+              </div>
+              <h3><a href="#">Geisha Variety</a></h3>
+              <p>
+                Renowned for its distinct floral and citrus notes, a highly
+                prized and delicate bean.
+              </p>
+              <div class="card-details">
+                <div class="detail-item">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>Specific Terroir</span>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-flower1"></i>
+                  <span>Unique Flavor</span>
+                </div>
+                <div class="detail-item">
+                  <i class="bi bi-trophy-fill"></i>
+                  <span>Premium</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <a href="#" class="btn-learn-more"
+                  >Learn More <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+   
+
+    {% include "footer.html" %}
+
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+      ><i class="bi bi-arrow-up-short"></i
+    ></a>
+
+    <div id="preloader"></div>
+
+    <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/assets/vendor/php-email-form/validate.js"></script>
+    <script src="../static/assets/vendor/aos/aos.js"></script>
+    <script src="../static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="../static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+    <script src="../static/assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    
+<script>
+
+
+
+
+    
+      // Function to display the predicted yield in a SweetAlert modal
+      function showYieldPredictionModal(predictedYield) {
+
+
+        Swal.fire({
+          title: "Predicted Coffee Yield",
+          html: `<p style="font-size: 1.5rem; font-weight: bold;">${predictedYield} kg clean coffee/ha</p>`,
+          icon: "success",
+          confirmButtonText: "Got It!",
+          customClass: {
+            container: "sweetalert-container",
+            popup: "sweetalert-popup",
+            header: "sweetalert-header",
+            title: "sweetalert-title",
+            content: "sweetalert-content",
+            confirmButton: "sweetalert-confirm-button",
+          },
+        });
+      }
+
+
+
+
+      // Check if prediction data exists from Flask backend after a POST request
+      // and trigger the SweetAlert modal.
+   
+
+
+         document.addEventListener("DOMContentLoaded", function () {
+        
+    // THIS WAS THE MISSING PART
+        // ... rest of the script
+        if (predictedYield !== null && predictedYield !== undefined) {
+          showYieldPredictionModal(predictedYield);
+        }
+
+        if (errorMessage !== null && errorMessage !== undefined) {
+            Swal.fire({
+              icon: "error",
+              title: "Prediction Error",
+              html: `<p>${errorMessage}</p>`,
+              confirmButtonText: "Got It!",
+              customClass: {
+                container: "sweetalert-container",
+                popup: "sweetalert-popup",
+                header: "sweetalert-header",
+                title: "sweetalert-title",
+                content: "sweetalert-content",
+                confirmButton: "sweetalert-confirm-button",
+              },
+            });
+        }
+      });
+    </script>
+  </body>
+</html>
